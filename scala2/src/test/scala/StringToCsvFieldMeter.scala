@@ -10,10 +10,10 @@ class StringToCsvFieldMeter extends munit.FunSuite {
     implicit val csvFormat: IttoCSVFormat = IttoCSVFormat.default
 
     val standardConfig = config(
-      Key.exec.minWarmupRuns -> 20,
-      Key.exec.maxWarmupRuns -> 100000,
-      Key.exec.benchRuns     -> 200,
-      Key.verbose            -> false
+      Key.exec.minWarmupRuns := 20,
+      Key.exec.maxWarmupRuns := 100000,
+      Key.exec.benchRuns     := 200,
+      Key.verbose            := false
     ) withWarmer new Warmer.Default
 
     val asciiStringGen = Gen.asciiPrintableStr.map(_.mkString.take(20))
